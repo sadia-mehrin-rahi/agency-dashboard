@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+const inputClass =
+  "w-full bg-transparent border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2.5 outline-none focus:border-indigo-500";
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [error, setError] = useState("");
@@ -30,26 +33,31 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-gray-50 py-20">
+    <section id="contact" className="bg-gray-50 dark:bg-gray-900 py-20">
       <div className="max-w-xl mx-auto px-4">
         <div className="text-center mb-10">
-          <p className="text-sm font-medium text-indigo-600 mb-2">Contact</p>
+          <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-2">Contact</p>
           <h2 className="text-3xl md:text-4xl font-bold">Let&apos;s work together</h2>
-          <p className="text-gray-600 mt-3">Tell us about your project and we&apos;ll get back within a day.</p>
+          <p className="text-gray-600 dark:text-gray-400 mt-3">
+            Tell us about your project and we&apos;ll get back within a day.
+          </p>
         </div>
 
         {sent ? (
-          <div className="bg-green-50 text-green-700 p-4 rounded-lg text-center">
+          <div className="bg-green-50 dark:bg-green-950 text-green-700 dark:text-green-300 p-4 rounded-lg text-center">
             Thanks! We got your message.
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 bg-white p-6 rounded-xl border border-gray-100">
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 bg-white dark:bg-gray-950 p-6 rounded-xl border border-gray-100 dark:border-gray-800"
+          >
             <input
               name="name"
               value={form.name}
               onChange={handleChange}
               placeholder="Your name"
-              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:border-indigo-500"
+              className={inputClass}
             />
             <input
               name="email"
@@ -57,7 +65,7 @@ export default function Contact() {
               value={form.email}
               onChange={handleChange}
               placeholder="Email address"
-              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:border-indigo-500"
+              className={inputClass}
             />
             <textarea
               name="message"
@@ -65,7 +73,7 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="What do you need help with?"
               rows={4}
-              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:border-indigo-500"
+              className={inputClass}
             />
 
             {error && <p className="text-red-500 text-sm">{error}</p>}

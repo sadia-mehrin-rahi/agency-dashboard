@@ -9,7 +9,7 @@ import { Client } from "@/types/client";
 import ClientCard from "@/components/dashboard/ClientCard";
 import SearchBar from "@/components/dashboard/SearchBar";
 import Pagination from "@/components/dashboard/Pagination";
-import ThemeToggle from "@/components/dashboard/ThemeToggle";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import CardSkeleton from "@/components/ui/Skeleton";
 
 const PER_PAGE = 9;

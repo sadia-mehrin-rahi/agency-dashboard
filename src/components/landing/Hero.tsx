@@ -9,7 +9,7 @@ const stats = [
 export default function Hero() {
   return (
     <section className="max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
-      <span className="inline-block text-xs font-medium text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-5">
+      <span className="inline-block text-xs font-medium text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950 px-3 py-1 rounded-full mb-5">
         Design · Development · Growth
       </span>
 
@@ -17,7 +17,7 @@ export default function Hero() {
         We build websites that actually bring in clients
       </h1>
 
-      <p className="mt-5 text-gray-600 max-w-xl mx-auto">
+      <p className="mt-5 text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
         A small team of designers and developers helping startups launch fast,
         look good and grow online.
       </p>
@@ -31,7 +31,7 @@ export default function Hero() {
         </a>
         <Link
           href="/dashboard"
-          className="border border-gray-300 px-6 py-3 rounded-lg hover:bg-gray-50"
+          className="border border-gray-300 dark:border-gray-700 px-6 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800"
         >
           View dashboard
         </Link>
@@ -41,7 +41,7 @@ export default function Hero() {
         {stats.map((s) => (
           <div key={s.label}>
             <p className="text-2xl md:text-3xl font-bold">{s.value}</p>
-            <p className="text-sm text-gray-500">{s.label}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{s.label}</p>
           </div>
         ))}
       </div>

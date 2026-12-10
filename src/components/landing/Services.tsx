@@ -35,10 +35,10 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="bg-gray-50 py-20">
+    <section id="services" className="bg-gray-50 dark:bg-gray-900 py-20">
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-sm font-medium text-indigo-600 mb-2">What we do</p>
+          <p className="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-2">What we do</p>
           <h2 className="text-3xl md:text-4xl font-bold">
             Everything you need to grow online
           </h2>
@@ -48,13 +48,13 @@ export default function Services() {
           {services.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="bg-white p-6 rounded-xl border border-gray-100 hover:shadow-md transition"
+              className="bg-white dark:bg-gray-950 p-6 rounded-xl border border-gray-100 dark:border-gray-800 hover:shadow-md transition"
             >
-              <div className="w-11 h-11 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+              <div className="w-11 h-11 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
                 <Icon size={22} />
               </div>
               <h3 className="font-semibold text-lg mb-2">{title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
