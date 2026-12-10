@@ -12,39 +12,53 @@ import CardSkeleton from "@/components/ui/Skeleton";
 
 const PER_PAGE = 9;
 
-export default function DashboardPage() {
-  const [clients, setClients] = useState<Client[]>([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [reloadKey, setReloadKey] = useState(0);
+type Result = {
+  key: string;
+  clients: Client[];
+  total: number;
+  error: string;
+};
 
+export default function DashboardPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [reloadKey, setReloadKey] = useState(0);
   const debouncedSearch = useDebounce(search);
+
+  // remembers which request the current data belongs to
+  const [result, setResult] = useState<Result>({
+    key: "",
+    clients: [],
+    total: 0,
+    error: "",
+  });
+
+  const requestKey = `${debouncedSearch}|${page}|${reloadKey}`;
+  const loading = result.key !== requestKey;
+  const { clients, total, error } = result;
 
   useEffect(() => {
     let ignore = false;
-    setLoading(true);
-    setError("");
 
     getClients(debouncedSearch, page, PER_PAGE)
       .then((data) => {
         if (ignore) return;
-        setClients(data.users);
-        setTotal(data.total);
+        setResult({ key: requestKey, clients: data.users, total: data.total, error: "" });
       })
       .catch(() => {
-        if (!ignore) setError("Couldn't load clients. Check your connection and try again.");
-      })
-      .finally(() => {
-        if (!ignore) setLoading(false);
+        if (ignore) return;
+        setResult({
+          key: requestKey,
+          clients: [],
+          total: 0,
+          error: "Couldn't load clients. Check your connection and try again.",
+        });
       });
 
     return () => {
       ignore = true;
     };
-  }, [debouncedSearch, page, reloadKey]);
+  }, [debouncedSearch, page, reloadKey, requestKey]);
 
   function handleSearch(value: string) {
     setSearch(value);
