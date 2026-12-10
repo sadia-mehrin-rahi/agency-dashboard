@@ -1,9 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { Client } from "@/types/client";
 
 interface Store {
-  favorites: number[];
-  toggleFavorite: (id: number) => void;
+  favorites: Client[];
+  toggleFavorite: (client: Client) => void;
   dark: boolean;
   toggleDark: () => void;
 }
@@ -12,11 +13,11 @@ export const useStore = create<Store>()(
   persist(
     (set) => ({
       favorites: [],
-      toggleFavorite: (id) =>
+      toggleFavorite: (client) =>
         set((s) => ({
-          favorites: s.favorites.includes(id)
-            ? s.favorites.filter((f) => f !== id)
-            : [...s.favorites, id],
+          favorites: s.favorites.some((f) => f.id === client.id)
+            ? s.favorites.filter((f) => f.id !== client.id)
+            : [...s.favorites, client],
         })),
       dark: false,
       toggleDark: () => set((s) => ({ dark: !s.dark })),
